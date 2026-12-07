@@ -139,3 +139,14 @@ musicBtn.addEventListener("click", () => {
   if (!player) return;
   if (playing) { player.pauseVideo(); } else { player.playVideo(); }
 });
+
+// Lance la musique au premier toucher / clic n'importe où
+const START_EVENTS = ["click", "touchend", "keydown"];
+
+function autoStart() {
+  if (!player || !player.playVideo) return; // lecteur pas encore prêt
+  player.playVideo();
+  START_EVENTS.forEach((ev) => removeEventListener(ev, autoStart));
+}
+
+START_EVENTS.forEach((ev) => addEventListener(ev, autoStart));
